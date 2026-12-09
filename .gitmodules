@@ -1,0 +1,6 @@
+[submodule "data/ai-math-arxiv"]
+	path = data/ai-math-arxiv
+	url = https://github.com/epoch-research/ai-math-arxiv
+[submodule "data/openai-math"]
+	path = data/openai-math
+	url = https://github.com/openai/math
