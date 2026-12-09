@@ -6,4 +6,4 @@
 	url = https://github.com/openai/math
 [submodule "reports/sty"]
 	path = reports/sty
-	url = github-illinois:IanChenUIUC/latex-styles.git
+	url = https://github.com/IanChenUIUC/latex-styles.git
