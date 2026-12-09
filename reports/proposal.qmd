@@ -1,0 +1,48 @@
+---
+title: "Project Proposal: AI in Math"
+author: "Ian Chen"
+date: "Oct. 16, 2026"
+format:
+  typst:
+    mainfont: New Computer Modern
+    linkcolor: "#003B4F"
+    filecolor: "#003B4F"
+    citecolor: "#003B4F"
+    filters:
+      - ../sty/quarto/typst-adapter.lua
+execute:
+  cache: true
+warning: false
+bibliography: refs.bib
+---
+
+## Introduction
+
+Artificial intelligence has recently made huge mathematical strides in mathematics and computer science.
+Most notably, on the 6th of October, OpenAI released over 700 preprints describing solutions for significant open problems, causing lots of discourse in the mathematics community about the role of AI in mathematical research [@castelvecchi2026openai].
+The goal of study will investigate quantitative characteristics of recent research math publications, specifically regarding their influence and disruption [@leahey2023what].
+
+## Materials and Methods
+
+arXiv is an open-access archive with millions of scholarly articles, which is commonly used in many areas including math.
+We use an open source database compiled from Epoch AI [@epoch2026data] consisting of arXiv papers and the AI use within each paper.
+Papers are additionally annotated with metadata.
+
+For more rich analysis, I am planning to augment the dataset with SPECTER [@cohan2020specter] embeddings.
+In particular, SPECTER embeds a body of text into a 768-dimensional space where distances roughly correspond to topic similarity.
+
+This dataset does not contain the very recent preprints published by OpenAI.
+Thus, our overall method is to predict the characteristics of such papers.
+
+## Plans for Analysis
+
+Our first question is to predict the level of disruption from the recent OpenAI papers.
+Next, since we are interested only in the most transformative research, I plan to fit a classification model on whether it is in the top 1\% of influential papers.
+
+We train all the models on the augmented arXiv dataset (as described above), and apply it to a prediction task.
+Cross validation will be important for model selection, though I am not sure exactly what type of models I plan to fit.
+
+## References
+
+::: {#refs}
+:::
