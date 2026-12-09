@@ -1,0 +1,187 @@
+\documentclass[aspectratio=169]{beamer}
+% \documentclass[aspectratio=169, handout]{beamer}
+
+\usepackage{sty/slides}
+\usepackage{sty/uiuc/uiuc}
+
+\usepackage{sty/math}
+\usepackage{sty/stat}
+
+\usepackage[backend=biber, url=false, doi=false, isbn=false, eprint=false,
+    maxbibnames=1, giveninits=true, date=year]{biblatex}
+\AtEveryBibitem{%
+    \clearfield{pages}\clearfield{month}\clearname{editor}%
+    \clearlist{publisher}\clearlist{location}\clearlist{organization}}
+\renewcommand*{\bibfont}{\scriptsize}
+\addbibresource{refs.bib}
+
+\title{Impact and Disruption of AI in Math}
+
+\author{Ian Chen}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\section{Motivation}
+
+\begin{frame}{AI in Math Research}
+    \begin{itemize}[<+->]
+        \item Share of arXiv math papers disclosing AI: 2.0\% $\to$ 15.4\% (Jan.--Jul.\ 2026)
+        \item Claimed solutions to Millennium Prize problems~\cite{cmi-millennium}
+              \begin{itemize}[<+->]
+                  \item Navier--Stokes~\cite{openai2026navier}
+                  \item Riemann Hypothesis~\cite{physorg2026riemann}
+              \end{itemize}
+        \item Oct.\ 6: OpenAI posts 700+ preprints on open problems~\cite{openai2026math}
+              \begin{itemize}[<+->]
+                  \item unprecedented volume, contested reception~\cite{castelvecchi2026openai}
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{AI in Math Research (cont.)}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\textwidth]{fig/q1_ai_by_month.pdf}
+        \caption{Share of arXiv math papers disclosing AI use, by submission month.}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{AI in Math Research (cont.)}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.6\textwidth]{fig/q1_ai_by_field.pdf}
+        \caption{Share disclosing AI use by arXiv math field: CO 28.2\%, DG 3.0\%.}
+    \end{figure}
+\end{frame}
+
+\section{Background}
+
+\begin{frame}{Measuring Novelty}
+    \begin{itemize}[<+->]
+        \item Citation counts: \emph{how much} a paper is cited
+        \item Disruption (CD) index: \emph{how} it is cited~\cite{leahey2023what}
+              \[
+                  \text{CD} = \frac{n_{\text{focal only}} - n_{\text{focal and refs}}}{n_{\text{focal only}} + n_{\text{focal and refs}} + n_{\text{refs only}}} \in [-1, 1]
+              \]
+              \begin{itemize}[<+->]
+                  \item new methods more disruptive than new theories (0.57 vs 0.34)~\cite{leahey2023what}
+                  \item disruptive papers are well cited, not conversely~\cite{li2024breaking}
+              \end{itemize}
+        \item AI use associated with novelty, more so with recent AI~\cite{bianchini2026ai}
+    \end{itemize}
+\end{frame}
+
+\section{Research Questions}
+
+\begin{frame}{Research Questions}
+    \begin{enumerate}[<+->]
+        \item Is disclosed AI use associated with more disruptive papers?
+              \begin{itemize}[<+->]
+                  \item \emph{hypothesis: yes}; broader synthesis of the literature
+              \end{itemize}
+        \item Are OpenAI's manuscripts more likely to be top-cited?
+              \begin{itemize}[<+->]
+                  \item \emph{hypothesis: no}; high volume, narrow solutions to open problems
+              \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+\section{Data}
+
+\begin{frame}{Data}
+    \begin{itemize}[<+->]
+        \item arXiv math papers, Jan.--Jul.\ 2026, annotated with AI disclosure~\cite{epoch2026data}
+        \item OpenAlex: references and abstracts~\cite{priem2022openalex}
+        \item SPECTER2: 768-dimensional abstract embeddings~\cite{cohan2020specter,singh2023scirepeval}
+        \item OpenAI: 736 manuscripts~\cite{openai2026math}
+        \item Citations and CD index from citers within 3 months (\texttt{cdindex})
+        \item Cleaning: 30,343 $\to$ 5,739 papers
+              \begin{itemize}[<+->]
+                  \item uncited, unannotated, missing metadata, references, or abstract
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\section{Methods}
+
+\begin{frame}{RQ1: Disruption}
+    \begin{itemize}[<+->]
+        \item Linear model on papers with $\geq 2$ citations ($n = 1{,}592$)
+              \begin{align*}
+                  \text{Disruption} & = \beta_{\text{Int}} + \text{AI\_Usage} \beta_{\text{AI}} + \text{Month} \beta_{\text{Mth}} + \text{Field} \beta_{\text{Fld}} \\
+                                    & + \log(1 + \text{References}) \beta_{\text{Ref}} + \text{Abstract} \beta_{\text{Abs}} + \epsilon
+              \end{align*}
+        \item Abstract: top $k$ principal components of the embedding
+              \begin{itemize}[<+->]
+                  \item $k$ chosen by 10-fold CV: $k = 10$
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{RQ2: Top-Cited}
+    \begin{itemize}[<+->]
+        \item Label: citations at or above the month's 95th percentile
+        \item Features: abstract embedding, $\log(1 + \text{References})$
+        \item Models: lasso logistic, random forest, random forest on PCs
+              \begin{itemize}[<+->]
+                  \item selected by out-of-fold AUROC: lasso (0.646)
+                  \item Platt scaling for calibrated probabilities
+              \end{itemize}
+        \item Predict for OpenAI's manuscripts
+    \end{itemize}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{RQ1: Results}
+    \begin{itemize}[<+->]
+        \item $\hat\beta_{\text{AI}} = 0.033$
+        \item 95\% CI $[0.014, 0.051]$, $p \approx 0.0007$
+        \item $R^2 = 0.197$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{RQ2: Results}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\textwidth]{fig/q2_openai.pdf}
+        \caption{Predicted probability of being top-cited: mean 0.125 for OpenAI vs 0.094 for arXiv.}
+    \end{figure}
+\end{frame}
+
+\section{Discussion}
+
+\begin{frame}{Takeaways}
+    \begin{itemize}[<+->]
+        \item RQ1: AI disclosure associated with more disruption
+              \begin{itemize}[<+->]
+                  \item matches hypothesis
+              \end{itemize}
+        \item RQ2: OpenAI manuscripts predicted more likely to be top-cited
+              \begin{itemize}[<+->]
+                  \item against hypothesis
+                  \item predicted from abstracts, not observed citations
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and Future Work}
+    \begin{itemize}[<+->]
+        \item Weak fits: $R^2 = 0.197$, AUROC $= 0.646$
+        \item Abstract may not reflect a paper's content
+        \item Disclosure is an imperfect measure of AI use
+        \item Recent papers, 3-month citation window
+        \item Future: distinguish types of AI use, from coding assistance to whole manuscripts
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+    \printbibliography
+\end{frame}
+
+\end{document}

@@ -19,6 +19,7 @@ abstract: |
   In particular, we have two research questions:
   1. is disclosed AI associated with more disruptive papers?
   2. are the recent manuscripts produced by OpenAI more likely to be in the top-cited papers?
+  which we find a positive answer to each.
   Despite a limited scope, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus referreed journals or conferences and the role of AI in recent mathematical advancement.
 warning: false
 bibliography: refs.bib
