@@ -12,6 +12,14 @@ format:
       - sty/quarto/typst-adapter.lua
 execute:
   cache: true
+abstract: |
+  Recently, artificial intelligence systems have played a major role in large advances across science, especially mathematics and computer science.
+  This had led to a $7.7 \times$ increase in the amount of mathematics papers submitted to arXiv with AI disclosure, just from January to July of 2026.
+  We are broadly interested in evaluating the novelty and impact of papers written with AI assistance, focusing on the very recent trends in mathematics in preprints (not referreed papers).
+  In particular, we have two research questions:
+  1. is disclosed AI associated with more disruptive papers?
+  2. are the recent manuscripts produced by OpenAI more likely to be in the top-cited papers?
+  Despite a limited scope, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus referreed journals or conferences and the role of AI in recent mathematical advancement.
 warning: false
 bibliography: refs.bib
 ---
@@ -174,10 +182,15 @@ It could be that the OpenAI-generated papers simply learned how to write abstrac
 Moreover, with the advent of such AI-generated papers, even within just a few months the standards and reception to these papers vary widely and is a large source of confounder.
 We attempted to control for this by adding a covariate of the time, though further study is needed to properly account for geographic location, subfield, its interactions with date, etc.
 
+AI disclosure is also not necessarily a robust indicator of the role of artificial intelligence in the production of the paper.
+For example, web search tools use summaries based upon large-language models.
+Moreover, there may be an incentive for an author to not disclosure their AI use, due to worries it may hinder their reputation or acceptance of the result.
+
 Most importantly, the scope of the questions we asked was deliberately narrow.
 As discussed in the literature review, disruption is not the most robust indicator for how well a paper is aligned with the NSF research goals, as well as broader scientific novelty and progress.
 The datasets are all very recent papers with a limited amount of time to collect citations, and we do not attempt to generalize any of these findings outside mathematics.
-However, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus referreed journals or conferences and the role of AI in recent mathematical advancement.
+With additional time, we hope to investigate in depth the role of the type of AI usage, from small coding assistance, broader literature review, generating the primary results, or authoring the manuscript as a whole.
+Nonetheless, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus referreed journals or conferences and the role of AI in recent mathematical advancement.
 
 ## AI Disclosure
 
