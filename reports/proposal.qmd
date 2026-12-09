@@ -9,7 +9,7 @@ format:
     filecolor: "#003B4F"
     citecolor: "#003B4F"
     filters:
-      - ../sty/quarto/typst-adapter.lua
+      - sty/quarto/typst-adapter.lua
 execute:
   cache: true
 warning: false

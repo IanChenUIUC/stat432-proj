@@ -9,7 +9,7 @@ format:
     filecolor: "#003B4F"
     citecolor: "#003B4F"
     filters:
-      - ../../sty/quarto/typst-adapter.lua
+      - sty/quarto/typst-adapter.lua
 execute:
   cache: true
 warning: false
@@ -127,10 +127,10 @@ Therefore, as we will form our models and predictions, controlling for these two
 To answer the first research question, we will fit a linear model
 
 $$
-\begin{align*}
-    \text{Disruption} & = \beta_{\text{Int}} + \text{AI_Usage} \beta_{\text{AI}} + \text{Month} \beta_{\text{Mth}} + \text{Field} \beta_{\text{Fld}} \\
-    & + \log(1 + \text{References}) \beta_{\text{Ref}} + \text{Abstract} \beta_{\text{Abs}} + \epsilon
-\end{align*}
+    \begin{align*}
+        \text{Disruption} & = \beta_{\text{Int}} + \text{AI_Usage} \beta_{\text{AI}} + \text{Month} \beta_{\text{Mth}} + \text{Field} \beta_{\text{Fld}} \\
+                          & + \log(1 + \text{References}) \beta_{\text{Ref}} + \text{Abstract} \beta_{\text{Abs}} + \epsilon
+    \end{align*}
 $$
 
 where we encode the Month using 6 binary variables, the Field using 28 binary variables, and the AI usage as a binary variable.

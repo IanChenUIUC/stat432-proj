@@ -4,3 +4,6 @@
 [submodule "data/openai-math"]
 	path = data/openai-math
 	url = https://github.com/openai/math
+[submodule "reports/sty"]
+	path = reports/sty
+	url = github-illinois:IanChenUIUC/latex-styles.git
