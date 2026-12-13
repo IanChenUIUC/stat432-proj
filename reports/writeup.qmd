@@ -14,13 +14,13 @@ execute:
   cache: true
 abstract: |
   Recently, artificial intelligence systems have played a major role in large advances across science, especially mathematics and computer science.
-  This had led to a $7.7 \times$ increase in the amount of mathematics papers submitted to arXiv with AI disclosure, just from January to July of 2026.
-  We are broadly interested in evaluating the novelty and impact of papers written with AI assistance, focusing on the very recent trends in mathematics in preprints (not referreed papers).
+  This has led to a $7.7 \times$ increase in the share of mathematics papers submitted to arXiv with AI disclosure, just from January to July of 2026.
+  We are broadly interested in evaluating the novelty and impact of papers written with AI assistance, focusing on the very recent trends in mathematics in preprints (not refereed papers).
   In particular, we have two research questions:
-  1. is disclosed AI associated with more disruptive papers?
-  2. are the recent manuscripts produced by OpenAI more likely to be in the top-cited papers?
-  which we find a positive answer to each.
-  Despite a limited scope, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus referreed journals or conferences and the role of AI in recent mathematical advancement.
+  1. is disclosed AI use associated with more disruptive papers?
+  2. are the recent manuscripts produced by OpenAI more likely to be among the top-cited papers?
+  for each of which we find a positive answer.
+  Despite a limited scope, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus refereed journals or conferences and the role of AI in recent mathematical advancement.
 warning: false
 bibliography: refs.bib
 ---
@@ -35,24 +35,24 @@ The National Science Foundation (NSF) describes three types of research that it 
 Finally, *transformative research* is discussed for radical paradigm shifts, driving new innovations [@nsf-research-types].
 
 Artificial intelligence (AI) has recently made huge mathematical strides in mathematics and computer science.
-@fig-ai-by-month shows that the percentage of mathematics papers disclosing AI grew from 2.0% to 15.4% from the start of 2026 to now.
+@fig-ai-by-month shows that the percentage of mathematics papers disclosing AI grew from 2.0% to 15.4% from the start of 2026 to July.
 Moreover, solutions to significant challenging problems have been proposed by such intelligence models.
-These include the Navier-Stokes Problem [@openai2026navier] and Riemann Hypothesis [@physorg2026riemann] --- two Millenium Prize problems broadly recognized as "on important classic questions that have resisted solution over the years" [@cmi-millennium].
+These include the Navier-Stokes Problem [@openai2026navier] and the Riemann Hypothesis [@physorg2026riemann] --- two Millennium Prize problems broadly recognized as "on important classic questions that have resisted solution over the years" [@cmi-millennium].
 
 These have caused a large shift in the scientific methods of mathematics.
 For example, on October 6th, OpenAI released over 700 preprints describing solutions for significant open problems.
-This is an unprecendented volume of results, and sparked significant discourse within the mathematics community about the role of AI in mathematical research [@castelvecchi2026openai].
-The goal of study will investigate quantitative characteristics of recent research math publications and discuss its alignment towards the research directions, generally organized through the above NSF guidelines.
+This was an unprecedented volume of results, and sparked significant discourse within the mathematics community about the role of AI in mathematical research [@castelvecchi2026openai].
+The goal of this study is to investigate quantitative characteristics of recent research math publications and discuss their alignment towards the research directions, generally organized through the above NSF guidelines.
 
 ## Literature Review
 
-In this section, I briefly review the methods and metrics of practice in scientometrics to discuss the quantitative characterstics of manuscripts.
-These metrics are primarily discussed through referreed journals and conferences, though this study will primarily focus on non-peer reviewed preprints.
+In this section, we briefly review the methods and metrics of practice in scientometrics to discuss the quantitative characteristics of manuscripts.
+These metrics are primarily discussed through refereed journals and conferences, though this study primarily focuses on non-peer reviewed preprints.
 We are not interested in review articles, but rather in studies and results that further the understanding of science, in particular mathematics.
 
 There are at least two common metrics for this purpose.
 First is the simple count of citations, i.e. the number of articles that cite the focal paper.
-A larger citation count tend to be correlated with broader impact and influence on the scientific community.
+A larger citation count tends to be correlated with broader impact and influence on the scientific community.
 
 Leahey, Lee, and Funk (2023) [@leahey2023what] make the distinction between citation counts and citation *patterns*.
 Namely, in their evaluation of what makes papers *novel*, they consider the disruption, or CD, index.
@@ -68,64 +68,64 @@ A positive score indicates a disruptive score, which can be associated with the 
 Namely, Leahey et al. show that it is positively associated with types of novelty, more focused on novel methods (mean disruption of 0.57) over a novel theory (mean disruption of 0.34).
 
 Li, Livan, and Righi (2024) [@li2024breaking] further analyze the relationship between citation counts and disruption.
-Indeed, the most disruptive-papers may also be highly cited; for example, the authors describe that the Nobel Prize papers, which may be very highly cited, also tend to have higher disruption.
-Conversely, when we are considering the average paper, there is a negative correlation between citation count and disruption.
-The authors then describe the implications on scientific progress, which we refer the interested reader to.
+Indeed, the most disruptive papers may also be highly cited; for example, the authors describe that the Nobel Prize papers, which may be very highly cited, also tend to have higher disruption.
+Conversely, when they consider the average paper, they find a negative correlation between citation count and disruption.
+The authors then describe the implications for scientific progress, which we refer the interested reader to.
 
-With this context in mind, Bianchini et al. (2026) [@bianchini2026ai] asked the question about how does AI use affect novelty.
-Indeed, they summarize many hypothesis being discussed, for example that AI use might struggle to gain community acceptance (leading to lower influence), or that AI can provide additional insights and automation, allowing the researcher a larger share on time for high-level scientific reasoning and interpretation.
-Between, 2005 and 2023, over 80 million scientific publications, AI is associated with higher levels of "novelty" (though they use other metrics than we do here).
+With this context in mind, Bianchini et al. (2026) [@bianchini2026ai] ask how AI use affects novelty.
+Indeed, they summarize many hypotheses being discussed, for example that AI use might struggle to gain community acceptance (leading to lower influence), or that AI can provide additional insights and automation, allowing the researcher a larger share of time for high-level scientific reasoning and interpretation.
+Between 2005 and 2023, across over 80 million scientific publications, AI is associated with higher levels of "novelty" (though they use other metrics than we do here).
 Most interestingly, the magnitude of the association grows stronger with more recent advances in AI, for example the transformer.
-While we are also interested generally in AI use in science, this study is much more narrowly focused on the use of AI in mathematics over the past few months, which inherently will be more noisy.
-We hope to corroborate the results by Bianchini et al. focusing primarily in preprints, which are not written for the traditional referee system and moreover may have diffreing incentives, being less tied to an individuals career growth.
+While we are also interested generally in AI use in science, our study is much more narrowly focused on the use of AI in mathematics over the past few months, which inherently will be more noisy.
+We hope to corroborate the results by Bianchini et al. focusing primarily on preprints, which are not written for the traditional referee system and moreover may have differing incentives, being less tied to an individual's career growth.
 
 ## Research Questions
 
 To provide preliminary results on the effect of AI in mathematics, we ask two very narrow questions:
 
-1. is disclosed AI associated with more disruptive papers?
-2. are the recent manuscripts produced by OpenAI more likely to be in the top-cited papers?
+1. is disclosed AI use associated with more disruptive papers?
+2. are the recent manuscripts produced by OpenAI more likely to be among the top-cited papers?
 
-For the former, we hypothesize that papers with disclosed AI use will be positive associated with more disruptive papers.
-In particular, anecdotally, we believe such papers synthesize a broader range of literature, leading to its more substantial breakthoughts and thus larger disrutpion.
+For the former, we hypothesize that papers with disclosed AI use will be positively associated with more disruptive papers.
+In particular, anecdotally, we believe such papers synthesize a broader range of literature, leading to their more substantial breakthroughs and thus larger disruption.
 Moreover, we believe that the nature of the citations in papers written entirely by AI tend to be exposited worse, as anecdotally such models are able to re-derive many results from scratch and their references primarily serve as pointers to the literature.
 
 For the latter, we hypothesize that these will be less cited on average.
-There are two reasons: first is that such papers are produced at a much higher rate and volume, which we belive could lead to its individual citation count being lower.
-Moreover, because the majority of the OpenAI papers are narrowly providing solutions for an open problem, this type of work tends to be lower cited than a similar quality work developing a new method.
+There are two reasons: first is that such papers are produced at a much higher rate and volume, which we believe could lead to their individual citation counts being lower.
+Moreover, because the majority of the OpenAI papers are narrowly providing solutions for an open problem, this type of work tends to be lower cited than similar-quality work developing a new method.
 
 # Materials and Methods
 
 ## Data
 
 arXiv is an open-access archive with millions of scholarly articles, which is commonly used in many areas including math.
-Our primary source of data is compiled from Epoch AI [@epoch2026data], which uses an LLM (Claude Opus or Fable) to annotate arXiv papers with the authors written AI disclosure.
+Our primary source of data is compiled from Epoch AI [@epoch2026data], which uses an LLM (Claude Opus or Fable) to annotate arXiv papers with the authors' written AI disclosure.
 This dataset is limited to the mathematics subject field.
 We moreover take a subset of the data starting from 2026, consisting of 29,899 articles.
 This dataset does not include any of the OpenAI papers, which we collect from their public GitHub repository [@openai2026math].
-We will primarily focus on papers published before or during July 2026, so that each paper has a 3-month period to accumulate citations. 
-To calculate the disruption scores of each paper, we use the `cdindex` python package.
+We primarily focus on papers published before or during July 2026, so that each paper has a 3-month period to accumulate citations. 
+To calculate the disruption scores of each paper, we use the `cdindex` Python package.
 
-In addition to these AI disclosure annotation, we control these papers with their semantic material.
+In addition to these AI disclosure annotations, we control these papers with their semantic material.
 In particular, from this corpus of arXiv articles, we fetch the abstract from OpenAlex [@priem2022openalex] using their free API.
 From this, we embed, using the open-weight SPECTER2 model [@cohan2020specter; @singh2023scirepeval], each abstract into a 768-dimensional space.
-This model is trained so that similar semantic content of abstracts are embedded closely.
+This model is trained so that similar semantic content of abstracts is embedded closely.
 
-We remove papers for which we had incomplete data, including those with 0 citations within a 3-month period (24,204 papers), that EpochAI did not have annotation (29 papers), that OpenAlex did not have metadata (18 papers), ones that were re-uploaded multiple times (8 papers), those with an unparsable reference list (104 papers), and those which we could not obtain the abstract (241 papers).
-This led to our original corpus of 30,343 papers to 5,739 papers.
+We remove papers for which we have incomplete data, including those with 0 citations within a 3-month period (24,204 papers), those without Epoch AI annotation (29 papers), those without OpenAlex metadata (18 papers), those that were re-uploaded multiple times (8 papers), those with an unparsable reference list (104 papers), and those for which we cannot obtain the abstract (241 papers).
+This reduces our original corpus from 30,343 to 5,739 papers.
 The scripts for collecting and cleaning the data can be found in our GitHub repository [@chen2026stat432].
 
 ## Exploratory Data Analysis
 
-We see that even just the past several months, the share of papers that have (disclosed) AI use has increased over seven-fold [@fig-ai-by-month].
-For robustness, we also filter out the papers with at least $2$ citations, seeing a similar trend (though noisier with less papers).
+We see that even in just the past several months, the share of papers that have (disclosed) AI use has increased over seven-fold [@fig-ai-by-month].
+For robustness, we also restrict to papers with at least $2$ citations, seeing a similar trend (though noisier with fewer papers).
 This agrees with our expectation and anecdotal observations.
 
 ![Share of papers disclosing AI use increases from 2.0% to 15.4% from January 2026 to July 2026.](fig/q1_ai_by_month.pdf){#fig-ai-by-month}
 
 We also see that the AI usage rates vary greatly even within mathematics.
 For example, the Combinatorics (CO) field has 28.2%, while the Differential Geometry (DG) field has 3.0% [@fig-ai-by-field].
-Therefore, as we will form our models and predictions, controlling for these two effects will be necessary.
+Therefore, as we form our models and predictions, controlling for these two effects will be necessary.
 
 ![AI usage proportion in 18 arXiv subject classifications within mathematics.](fig/q1_ai_by_field.pdf){#fig-ai-by-field}
 
@@ -133,7 +133,7 @@ Therefore, as we will form our models and predictions, controlling for these two
 
 ## Research Question 1
 
-To answer the first research question, we will fit a linear model
+To answer the first research question, we fit a linear model
 
 $$
     \begin{align*}
@@ -143,59 +143,59 @@ $$
 $$
 
 where we encode the Month using 6 binary variables, the Field using 28 binary variables, and the AI usage as a binary variable.
-Because using 768 features of the Abstract embedding may overfit, we use PCA, where we use 10-fold cross validation using the `caret` R package to find the number of principle components used in the model.
-This led to using the top 10 principle components.
-Then, we will analyze the coefficient of $\beta_{\text{AI_Usage}}$.
+Because using 768 features of the Abstract embedding may overfit, we use PCA, where we use 10-fold cross-validation using the `caret` R package to find the number of principal components used in the model.
+This leads to using the top 10 principal components.
+Then, we analyze the coefficient $\beta_{\text{AI}}$.
 The precise models can be found in our GitHub repository [@chen2026stat432].
 
 We fit this model only on the papers with at least 2 citations.
 This is because otherwise there is a lot of noise, for which disruption hardly makes sense.
-Fitting the model, we had an $R^2$ value of 0.197.
+Fitting the model, we have an $R^2$ value of 0.197.
 With this, we find a 95\% confidence interval of $\beta_{\text{AI}} \in [0.0139, 0.0514]$ and a p-value of $0.0007$, and so we conclude that there is a positive correlation between AI disclosure and disruption.
 This matches our original hypothesis.
 
 ## Research Question 2
 
 To answer the second research question, we want to predict the probability of being in the top 5\% of papers, normalized within each month.
-We fit three models and use the out-of-fold cross validation error for selection.
+We fit three models and use the out-of-fold cross-validation error for selection.
 First, we fit a penalized logistic regression model (using the `glmnet` package, and cross-validation to control for the elastic penalization factor).
-Then, we fit two random forest models, one on the entire embedding space and one with the principle components.
-We then applied Platt scaling to calibrate each of the three models, as the classes are unbalanced (only about 5\%).
+Then, we fit two random forest models, one on the entire embedding space and one with the principal components.
+We then apply Platt scaling to calibrate each of the three models, as the classes are unbalanced (only about 5\%).
 The precise models can be found in our GitHub repository [@chen2026stat432].
 
-In [@fig-openai], we compare the predicted probability of an arXiv mathematics paper being in the top 5\% of citations, compared to the probability of OpenAI-authored mathematics publications.
+In [@fig-openai], we compare the predicted probability of an arXiv mathematics paper being in the top 5\% of citations with the probability of OpenAI-authored mathematics publications.
 We see that OpenAI manuscripts tend to be shifted to the right and have a higher probability, which is against our original hypothesis.
 
-![Predicted probability of most-inflential AI papers in typical dataset (arXiv) and OpenAI-authored mathmematics publications.](fig/q2_openai.pdf){#fig-openai}
+![Predicted probability of most-influential AI papers in typical dataset (arXiv) and OpenAI-authored mathematics publications.](fig/q2_openai.pdf){#fig-openai}
 
 ## Discussion
 
 In this study, we asked the narrow question on the citation count and CD index of AI-generated and AI-disclosed papers.
-We found that there is a positive correlation between AI-disclosure and disruption, and moreover a typical increase in probability of being in the most influential by citation count.
+We found that there is a positive correlation between AI disclosure and disruption, and moreover a typical increase in probability of being in the most influential by citation count.
 
 This study is limited in many ways.
-First, the data source and model fit was not very strong.
+First, the data source and model fit were not very strong.
 We saw an $R^2$ value of 0.197 in RQ1, and an AUROC of 0.646 for the penalized logistic regression model in RQ2.
-There are many sources of noise that are not captured, and moreover since many of the data sources were generated using automatic means, there was major sources of cleaning that had to be done that further removed data.
+There are many sources of noise that are not captured, and moreover since many of the data sources were generated using automatic means, there were major sources of cleaning that had to be done that further removed data.
 
-Next, the main covariates in our study, namely the abstract, may not be a good indicator for the success of a research paper.
+Next, the main covariate in our study, namely the abstract, may not be a good indicator for the success of a research paper.
 It could be that the OpenAI-generated papers simply learned how to write abstracts that tend to be popular, but the actual content of the work is minimal.
-Moreover, with the advent of such AI-generated papers, even within just a few months the standards and reception to these papers vary widely and is a large source of confounder.
-We attempted to control for this by adding a covariate of the time, though further study is needed to properly account for geographic location, subfield, its interactions with date, etc.
+Moreover, with the advent of such AI-generated papers, even within just a few months the standards and reception to these papers vary widely and are a large source of confounding.
+We attempted to control for this by adding a covariate of the time, though further study is needed to properly account for geographic location, subfield, their interactions with date, etc.
 
 AI disclosure is also not necessarily a robust indicator of the role of artificial intelligence in the production of the paper.
-For example, web search tools use summaries based upon large-language models.
-Moreover, there may be an incentive for an author to not disclosure their AI use, due to worries it may hinder their reputation or acceptance of the result.
+For example, web search tools use summaries based upon large language models.
+Moreover, there may be an incentive for an author not to disclose their AI use, due to worries it may hinder their reputation or acceptance of the result.
 
 Most importantly, the scope of the questions we asked was deliberately narrow.
 As discussed in the literature review, disruption is not the most robust indicator for how well a paper is aligned with the NSF research goals, as well as broader scientific novelty and progress.
 The datasets are all very recent papers with a limited amount of time to collect citations, and we do not attempt to generalize any of these findings outside mathematics.
-With additional time, we hope to investigate in depth the role of the type of AI usage, from small coding assistance, broader literature review, generating the primary results, or authoring the manuscript as a whole.
-Nonetheless, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus referreed journals or conferences and the role of AI in recent mathematical advancement.
+With additional time, we hope to investigate in depth the role of the type of AI usage, from small coding assistance to broader literature review, generating the primary results, or authoring the manuscript as a whole.
+Nonetheless, we hope that this provides another datapoint to start the discussion on evaluating the roles of preprints versus refereed journals or conferences and the role of AI in recent mathematical advancement.
 
 ## AI Disclosure
 
-The author declares the interactive use of assistive AI for generation of software code and data collection.
+The author declares the interactive use of assistive AI for generation of software code and data collection, and as an automated grammar checker.
 The author wrote all text in this report, and acknowledges full responsibility for the content and conclusions presented.
 
 ::: {#refs}

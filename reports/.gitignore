@@ -11,3 +11,6 @@
 *.snm
 *.synctex.gz
 *.toc
+
+/.quarto/
+**/*.quarto_ipynb

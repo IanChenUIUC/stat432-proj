@@ -29,6 +29,18 @@
 \section{Motivation}
 
 \begin{frame}{AI in Math Research}
+    \begin{itemize}
+        \item Share of arXiv math papers disclosing AI: 2.0\% $\to$ 15.4\% (Jan.--Jul.\ 2026)
+    \end{itemize}
+    \pause
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\textwidth]{fig/q1_ai_by_month.pdf}
+        \caption{Share of arXiv math papers disclosing AI use, by submission month.}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{AI in Math Research}
     \begin{itemize}[<+->]
         \item Share of arXiv math papers disclosing AI: 2.0\% $\to$ 15.4\% (Jan.--Jul.\ 2026)
         \item Claimed solutions to Millennium Prize problems~\cite{cmi-millennium}
@@ -41,14 +53,6 @@
                   \item unprecedented volume, contested reception~\cite{castelvecchi2026openai}
               \end{itemize}
     \end{itemize}
-\end{frame}
-
-\begin{frame}{AI in Math Research (cont.)}
-    \begin{figure}
-        \centering
-        \includegraphics[width=0.7\textwidth]{fig/q1_ai_by_month.pdf}
-        \caption{Share of arXiv math papers disclosing AI use, by submission month.}
-    \end{figure}
 \end{frame}
 
 \begin{frame}{AI in Math Research (cont.)}
@@ -94,16 +98,19 @@
 \section{Data}
 
 \begin{frame}{Data}
-    \begin{itemize}[<+->]
+    \begin{itemize}
         \item arXiv math papers, Jan.--Jul.\ 2026, annotated with AI disclosure~\cite{epoch2026data}
         \item OpenAlex: references and abstracts~\cite{priem2022openalex}
         \item SPECTER2: 768-dimensional abstract embeddings~\cite{cohan2020specter,singh2023scirepeval}
-        \item OpenAI: 736 manuscripts~\cite{openai2026math}
-        \item Citations and CD index from citers within 3 months (\texttt{cdindex})
+              \pause
         \item Cleaning: 30,343 $\to$ 5,739 papers
-              \begin{itemize}[<+->]
+              \begin{itemize}
                   \item uncited, unannotated, missing metadata, references, or abstract
               \end{itemize}
+              \pause
+        \item Citations and CD index from citers within 3 months (\texttt{cdindex})
+              \pause
+        \item OpenAI: 736 manuscripts~\cite{openai2026math}
     \end{itemize}
 \end{frame}
 
